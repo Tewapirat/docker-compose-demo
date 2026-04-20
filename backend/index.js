@@ -3,12 +3,13 @@ const { Client } = require('pg');
 const cors = require('cors');
 
 const connection = new Client({
-  user: 'postgres',
-  host: 'postgres_db',
-  database: 'EcommerceDB',
-  password: 'password1234',
-  port: 5432,
+  user: process.env.PGUSER,
+  host: process.env.PGHOST,
+  database: process.env.PGDATABASE,
+  password: process.env.PGPASSWORD,
+  port: Number(process.env.PGPORT),
 });
+
 connection.connect();
 const app = express();
 
@@ -46,7 +47,7 @@ app.post('/addProduct', (req, res) => {
         res.status(201).send(`Product added with ID: ${result.rows[0].product_id}`);
       }
     }
-  );f
+  );
 });
 
 

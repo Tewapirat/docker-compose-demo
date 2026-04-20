@@ -1,14 +1,23 @@
-# Use the official Node.js image as the base image
-FROM node:16
-# Set the working directory in the container
+# Use Node.js version 20 on Alpine Linux as the base image
+FROM node:20-alpine
+
+# Set the working directory inside the container to /app
 WORKDIR /app
-# Copy package.json and package-lock.json to the working directory
+
+# Copy package.json and package-lock.json (if available) into the container
 COPY package*.json ./
-# Install dependencies
-RUN npm install
-# Copy the application code to the container
+
+# Install dependencies in a clean and consistent way
+# npm ci is preferred for Docker/CI environments
+RUN npm ci
+
+# Copy the rest of the application source code into the container
 COPY . .
-# Expose port 3000
+
+# Document that the container listens on port 3000
 EXPOSE 3000
-# Start the application
-CMD ["npm", "start"]
+
+
+# Default command to start the application
+# Run index.js using Node.js
+CMD ["node", "index.js"]
